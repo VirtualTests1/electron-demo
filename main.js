@@ -314,25 +314,81 @@ function createMenu() {
   Menu.setApplicationMenu(menu)
 }
 
+// 执行编辑操作的辅助函数
+function executeEditCommand(webContents, command) {
+  const commands = {
+    undo: 'document.execCommand("undo")',
+    redo: 'document.execCommand("redo")',
+    cut: 'document.execCommand("cut")',
+    copy: 'document.execCommand("copy")',
+    paste: 'document.execCommand("paste")',
+    delete: 'document.execCommand("delete")',
+    selectAll: 'document.execCommand("selectAll")'
+  }
+  
+  if (commands[command]) {
+    webContents.executeJavaScript(commands[command])
+    addLog('info', `执行编辑操作: ${command}`)
+  }
+}
+
 // 创建上下文菜单
 function createContextMenu() {
   ipcMain.on('show-context-menu', (event) => {
+    const webContents = event.sender
     const template = [
-      { role: 'undo', label: '撤销' },
-      { role: 'redo', label: '重做' },
+      {
+        label: '撤销',
+        accelerator: 'CmdOrCtrl+Z',
+        click: () => executeEditCommand(webContents, 'undo')
+      },
+      {
+        label: '重做',
+        accelerator: 'CmdOrCtrl+Y',
+        click: () => executeEditCommand(webContents, 'redo')
+      },
       { type: 'separator' },
-      { role: 'cut', label: '剪切' },
-      { role: 'copy', label: '复制' },
-      { role: 'paste', label: '粘贴' },
-      { role: 'delete', label: '删除' },
+      {
+        label: '剪切',
+        accelerator: 'CmdOrCtrl+X',
+        click: () => executeEditCommand(webContents, 'cut')
+      },
+      {
+        label: '复制',
+        accelerator: 'CmdOrCtrl+C',
+        click: () => executeEditCommand(webContents, 'copy')
+      },
+      {
+        label: '粘贴',
+        accelerator: 'CmdOrCtrl+V',
+        click: () => executeEditCommand(webContents, 'paste')
+      },
+      {
+        label: '删除',
+        accelerator: 'Delete',
+        click: () => executeEditCommand(webContents, 'delete')
+      },
       { type: 'separator' },
-      { role: 'selectAll', label: '全选' }
+      {
+        label: '全选',
+        accelerator: 'CmdOrCtrl+A',
+        click: () => executeEditCommand(webContents, 'selectAll')
+      }
     ]
 
     const menu = Menu.buildFromTemplate(template)
-    menu.popup({ window: BrowserWindow.fromWebContents(event.sender) })
+    menu.popup({ window: BrowserWindow.fromWebContents(webContents) })
   })
 }
+
+// 显示应用菜单
+ipcMain.on('show-application-menu', (event) => {
+  const menu = Menu.getApplicationMenu()
+  if (menu && mainWindow) {
+    menu.popup({ window: mainWindow })
+    addLog('info', '显示应用菜单')
+  }
+})
 
 // 注册全局快捷键
 function registerGlobalShortcuts() {

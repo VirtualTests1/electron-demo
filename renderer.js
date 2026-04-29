@@ -8,6 +8,7 @@
 
 // DOM 元素引用
 const elements = {
+  btnMenu: document.getElementById('btn-menu'),
   btnMinimize: document.getElementById('btn-minimize'),
   btnMaximize: document.getElementById('btn-maximize'),
   btnClose: document.getElementById('btn-close'),
@@ -153,6 +154,20 @@ function toggleLogPanel() {
 
 // 事件监听器
 function initEventListeners() {
+  // 菜单按钮
+  elements.btnMenu.addEventListener('click', () => {
+    addLog('info', '点击菜单按钮')
+    window.menuAPI.showApplicationMenu()
+  })
+
+  // Alt 键显示菜单
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Alt' && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      addLog('info', '按下 Alt 键显示菜单')
+      window.menuAPI.showApplicationMenu()
+    }
+  })
+
   // 窗口控制按钮
   elements.btnMinimize.addEventListener('click', () => {
     addLog('info', '点击最小化按钮')

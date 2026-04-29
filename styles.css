@@ -118,6 +118,14 @@ body {
   transition: color var(--transition-normal);
 }
 
+.title-bar-left-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  -webkit-app-region: no-drag;
+  margin-right: 8px;
+}
+
 .title-bar-controls {
   display: flex;
   align-items: center;
@@ -141,6 +149,15 @@ body {
 
 .title-bar-btn:hover {
   background-color: var(--bg-hover);
+}
+
+.title-bar-btn.menu-btn:hover {
+  background-color: var(--accent-light);
+  color: var(--accent-color);
+}
+
+.dark-theme .title-bar-btn.menu-btn:hover {
+  background-color: rgba(59, 130, 246, 0.2);
 }
 
 .title-bar-btn.close:hover {

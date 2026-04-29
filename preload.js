@@ -60,3 +60,8 @@ contextBridge.exposeInMainWorld('logAPI', {
 contextBridge.exposeInMainWorld('contextMenuAPI', {
   show: () => ipcRenderer.send('show-context-menu')
 })
+
+// 应用菜单 API
+contextBridge.exposeInMainWorld('menuAPI', {
+  showApplicationMenu: () => ipcRenderer.send('show-application-menu')
+})

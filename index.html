@@ -5,13 +5,255 @@
     <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
     <link href="./styles.css" rel="stylesheet">
-    <title>Hello World!</title>
+    <title>Electron Demo</title>
   </head>
   <body>
-    <h1>Hello World!</h1>
-    We are using Node.js <span id="node-version"></span>,
-    Chromium <span id="chrome-version"></span>,
-    and Electron <span id="electron-version"></span>.
+    <!-- 自定义标题栏 -->
+    <div id="title-bar" class="title-bar">
+      <div class="title-bar-drag">
+        <div class="title-bar-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="title-bar-text">Electron Demo</div>
+      </div>
+      <div class="title-bar-left-controls">
+        <button id="btn-menu" class="title-bar-btn menu-btn" title="菜单 (Alt)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="title-bar-controls">
+        <button id="btn-minimize" class="title-bar-btn minimize" title="最小化">
+          <svg width="10" height="10" viewBox="0 0 10 10">
+            <rect width="10" height="1" y="4.5" fill="currentColor"/>
+          </svg>
+        </button>
+        <button id="btn-maximize" class="title-bar-btn maximize" title="最大化">
+          <svg id="icon-maximize" class="icon-show" width="10" height="10" viewBox="0 0 10 10">
+            <rect width="9" height="9" x=".5" y=".5" fill="none" stroke="currentColor" stroke-width="1"/>
+          </svg>
+          <svg id="icon-unmaximize" class="icon-hide" width="10" height="10" viewBox="0 0 10 10">
+            <rect width="7" height="7" x="2" y="0" fill="none" stroke="currentColor" stroke-width="1"/>
+            <rect width="7" height="7" x="0" y="2" fill="currentColor" fill-opacity="0.2"/>
+            <rect width="7" height="7" x="0" y="2" fill="none" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </button>
+        <button id="btn-close" class="title-bar-btn close" title="关闭">
+          <svg width="10" height="10" viewBox="0 0 10 10">
+            <path d="M0,0 L10,10 M10,0 L0,10" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div id="main-content" class="main-content">
+      <div class="container">
+        <h1>Hello World!</h1>
+        <p>We are using Node.js <span id="node-version"></span>,
+        Chromium <span id="chrome-version"></span>,
+        and Electron <span id="electron-version"></span>.</p>
+
+        <!-- 功能面板 -->
+        <div class="feature-grid">
+          <!-- 窗口控制 -->
+          <div class="feature-card">
+            <div class="card-header">
+              <svg class="card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="5" width="18" height="14" rx="2" ry="2"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <h3>窗口控制</h3>
+            </div>
+            <div class="card-content">
+              <div class="control-group">
+                <label>
+                  <input type="checkbox" id="always-on-top">
+                  窗口置顶
+                </label>
+              </div>
+              <div class="control-group">
+                <label>透明度: <span id="opacity-value">100%</span></label>
+                <input type="range" id="opacity-slider" min="20" max="100" value="100" step="5">
+              </div>
+            </div>
+          </div>
+
+          <!-- 主题控制 -->
+          <div class="feature-card">
+            <div class="card-header">
+              <svg class="card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
+              <h3>主题设置</h3>
+            </div>
+            <div class="card-content">
+              <div class="theme-buttons">
+                <button id="theme-light" class="theme-btn" data-theme="light">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                  </svg>
+                  浅色
+                </button>
+                <button id="theme-dark" class="theme-btn" data-theme="dark">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                  </svg>
+                  深色
+                </button>
+                <button id="theme-system" class="theme-btn" data-theme="system">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                  </svg>
+                  系统
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 工具 -->
+          <div class="feature-card">
+            <div class="card-header">
+              <svg class="card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <h3>工具</h3>
+            </div>
+            <div class="card-content">
+              <button id="btn-screenshot" class="action-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <circle cx="12" cy="12" r="3"/>
+                  <line x1="2" y1="12" x2="2" y2="12.01"/>
+                  <line x1="22" y1="12" x2="22" y2="12.01"/>
+                  <line x1="12" y1="2" x2="12" y2="2.01"/>
+                  <line x1="12" y1="22" x2="12" y2="22.01"/>
+                  <line x1="6.34" y1="6.34" x2="6.35" y2="6.35"/>
+                  <line x1="17.65" y1="17.65" x2="17.66" y2="17.66"/>
+                  <line x1="17.65" y1="6.34" x2="17.66" y2="6.35"/>
+                  <line x1="6.34" y1="17.65" x2="6.35" y2="17.66"/>
+                </svg>
+                截图
+                <span class="shortcut">Ctrl+Shift+P</span>
+              </button>
+              <button id="btn-toggle-log" class="action-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                  <polyline points="10 9 9 9 8 9"/>
+                </svg>
+                日志面板
+                <span class="shortcut">Ctrl+Shift+L</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 快捷键提示 -->
+          <div class="feature-card">
+            <div class="card-header">
+              <svg class="card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2" ry="2"/>
+                <rect x="6" y="8" width="12" height="8" rx="1"/>
+                <line x1="10" y1="4" x2="10" y2="8"/>
+                <line x1="14" y1="4" x2="14" y2="8"/>
+              </svg>
+              <h3>全局快捷键</h3>
+            </div>
+            <div class="card-content shortcut-list">
+              <div class="shortcut-item">
+                <span class="shortcut-keys">Ctrl+Q</span>
+                <span class="shortcut-desc">退出应用</span>
+              </div>
+              <div class="shortcut-item">
+                <span class="shortcut-keys">Ctrl+R</span>
+                <span class="shortcut-desc">刷新页面</span>
+              </div>
+              <div class="shortcut-item">
+                <span class="shortcut-keys">Ctrl+Shift+R</span>
+                <span class="shortcut-desc">强制刷新</span>
+              </div>
+              <div class="shortcut-item">
+                <span class="shortcut-keys">Ctrl+Shift+P</span>
+                <span class="shortcut-desc">截图</span>
+              </div>
+              <div class="shortcut-item">
+                <span class="shortcut-keys">Ctrl+Shift+L</span>
+                <span class="shortcut-desc">浅色主题</span>
+              </div>
+              <div class="shortcut-item">
+                <span class="shortcut-keys">Ctrl+Shift+D</span>
+                <span class="shortcut-desc">深色主题</span>
+              </div>
+              <div class="shortcut-item">
+                <span class="shortcut-keys">Ctrl+Shift+S</span>
+                <span class="shortcut-desc">跟随系统</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 日志面板 -->
+    <div id="log-panel" class="log-panel hidden">
+      <div class="log-header">
+        <div class="log-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+          运行日志
+        </div>
+        <div class="log-controls">
+          <button id="btn-clear-log" class="log-btn" title="清空日志">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+          </button>
+          <button id="btn-close-log" class="log-btn" title="关闭面板">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="log-level-filter">
+        <button class="level-btn active" data-level="all">全部</button>
+        <button class="level-btn" data-level="info">信息</button>
+        <button class="level-btn" data-level="warn">警告</button>
+        <button class="level-btn" data-level="error">错误</button>
+      </div>
+      <div id="log-content" class="log-content"></div>
+    </div>
 
     <!-- You can also require other files to run in this process -->
     <script src="./renderer.js"></script>
